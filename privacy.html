@@ -26,13 +26,19 @@
 <p>Firecon Studios publishes Hallucination Inc (AI Tycoon), an Android game with the package name <code>com.fireconstudios.hallucinationinc</code>. This policy explains what information the game and this website handle and the choices you have.</p>
 
 <h2>Overview</h2>
-<p>You can play without creating a game account. We do not directly collect personal information through the game, and your saved progress stays on your device. The game uses third-party services for optional rewarded ads, analytics, and purchases, which process some information as described below. We also receive information if you choose to email us.</p>
+<p>You can play without a game account. When you are signed in with Google Play Games, we create a game account and store your Attention Tokens and game progress in the cloud so you can restore them. Otherwise, your saved progress stays on your device. The game also uses third-party services for optional rewarded ads, analytics, and purchases, which process some information as described below. We also receive information if you choose to email us.</p>
 
 <h2>Information saved on your device</h2>
-<p>Your game progress, including a local backup of your save, is stored in files on your device. Your preferences, such as sound and notification settings, are also stored locally. The game generates a random Player ID for each installation and stores it in your save. This ID is not an account. Firecon Studios does not upload your saved progress or keep a cloud copy of it.</p>
+<p>Your game progress, including a local backup of your save, is stored in files on your device. Your preferences, such as sound and notification settings, are also stored locally. The game generates a random Player ID for each installation and stores it in your save. This ID is not an account. If you sign in with Google Play Games, a compressed copy of your saved progress, including this Player ID, is also backed up to Firebase so it can be restored on a new device.</p>
 
-<h2>Cloud backup for Attention Tokens</h2>
-<p>Hallucination Inc uses <strong>Google Play Games Services</strong> sign-in together with <strong>Firebase Authentication</strong> and <strong>Cloud Firestore</strong> to back up your Attention Tokens and permanent Attention Token upgrades. Google Play Games sign-in provides a player ID used only to back up and restore your in-game Attention Tokens, lifetime rewarded-ad count, and permanent Attention Token upgrade levels in Firebase so you do not lose them if you delete your save, reinstall the game, or switch devices. We do not use this player ID for advertising or cross-app tracking, and you can continue playing offline or without signing in.</p>
+<h2 id="cloud-backup">Cloud backup for game progress and Attention Tokens</h2>
+<p>When you open Hallucination Inc, the game automatically tries to sign you in with <strong>Google Play Games Services</strong>. This creates or accesses a <strong>Firebase Authentication</strong> user linked to your Play Games player ID. We use that user's unique account ID to store your data in <strong>Cloud Firestore</strong>, where each player can access only their own data:</p>
+<ul>
+<li>Your Attention Token ledger: Attention Tokens earned, your lifetime rewarded-ad count, and permanent Attention Token upgrade levels.</li>
+<li>A compressed backup of your game progress, including bots, upgrades, and settings saved with your game, plus a summary of your cash, Hype, Funding Rounds, and play time. The backup also includes a randomly generated device ID, which helps distinguish between devices, and timestamps. Paid purchase entitlements are removed from this backup.</li>
+</ul>
+<p>We use this information only to provide your account and to back up and restore your data if you reinstall the game or switch devices. Your Attention Tokens are also kept if you delete your local save. Cloud data is encrypted in transit. We do not use these account or device IDs for advertising or cross-app tracking, and you can continue playing offline or without signing in.</p>
+<p>We keep cloud data until you ask us to delete it. To delete your game account and cloud data, see <a href="delete-data.html">Delete Your Hallucination Inc Account and Data</a>. We complete deletion within 30 days.</p>
 
 <h2>Copying and importing save codes</h2>
 <p><strong>COPY SAVE</strong> places an encrypted copy of your gameplay progress on your device's clipboard. <strong>IMPORT SAVE</strong> reads a save code you paste, or the clipboard when you use the save menu, and replaces your progress if you confirm a valid code. The game does not upload save codes. Other apps may access your clipboard depending on your device, and anyone you give a code to can restore that progress, so share codes carefully. Save codes do not transfer purchases.</p>
@@ -74,8 +80,9 @@
 </ul>
 
 <h2>Deleting your data</h2>
+<p><strong>To delete your game account and cloud data</strong>, including your Play Games-linked account ID, Attention Token ledger, and cloud save backup, email <a href="mailto:fireconstudios@gmail.com">fireconstudios@gmail.com</a> from, or mentioning, the Google account you play with, or use <strong>SEND FEEDBACK</strong> in the game. We delete this data within 30 days. Uninstalling the game does not delete cloud data. See <a href="delete-data.html">Delete Your Hallucination Inc Account and Data</a> for a list of what is deleted and what may be kept.</p>
 <p>To remove the game's local data, open your device's settings and clear the game's storage, or uninstall the game. Save codes you copied or shared remain wherever you stored or sent them. Google Play retains records of your purchases.</p>
-<p>Google retains analytics and advertising information according to its own policies and the settings of its services. Uninstalling the game does not automatically delete information that a third party has already received. You can email <a href="mailto:fireconstudios@gmail.com">fireconstudios@gmail.com</a> to ask about, access, correct, or delete information associated with you, including support emails, subject to legal requirements. We may ask for reasonable information to process your request.</p>
+<p>Analytics data is kept according to Firebase retention settings, and advertising data is kept according to Google's policies. Uninstalling the game does not automatically delete information that a third party has already received. You can email <a href="mailto:fireconstudios@gmail.com">fireconstudios@gmail.com</a> to ask about, access, correct, or delete information associated with you, including support emails, subject to legal requirements. We may ask for reasonable information to process your request.</p>
 
 <h2>Children's privacy</h2>
 <p>Hallucination Inc is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe a child has sent us personal information, contact us at <a href="mailto:fireconstudios@gmail.com">fireconstudios@gmail.com</a>, and we will delete it.</p>
@@ -96,6 +103,7 @@
 <div class="footer-links">
 <a href="mailto:fireconstudios@gmail.com">fireconstudios@gmail.com</a>
 <a href="privacy.html">Privacy Policy</a>
+<a href="delete-data.html">Delete Your Data</a>
 </div>
 </footer>
 </body>
